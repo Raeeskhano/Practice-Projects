@@ -4,20 +4,55 @@ import "./App.css";
 const App = () => {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
+  const [editingid, setEditingid] = useState(null);
 
   function handleClick(e) {
     e.preventDefault();
-    if (task.trim() == "") return;
-    setTasks([
-      ...tasks,
-      { id: Date.now(), text: task.trim(), completed: false },
-    ]);
+
+    if (task.trim() === "") return;
+
+    // ADD
+    if (editingid === null) {
+      setTasks([
+        ...tasks,
+        {
+          id: Date.now(),
+          text: task.trim(),
+          completed: false,
+        },
+      ]);
+    }
+
+    // UPDATE
+    else {
+      const updatedTasks = tasks.map((item) => {
+        if (item.id === editingid) {
+          return {
+            ...item,
+            text: task.trim(),
+          };
+        }
+
+        return item;
+      });
+
+      setTasks(updatedTasks);
+      setEditingid(null);
+    }
+
     setTask("");
   }
 
   function handleDeleteClick(id) {
     const remainingTasks = tasks.filter((i) => i.id != id);
     setTasks(remainingTasks);
+  }
+
+  function handleUpdate(id) {
+    const selectedTask = tasks.find((task) => task.id === id);
+
+    setTask(selectedTask.text);
+    setEditingid(selectedTask.id);
   }
 
   return (
@@ -34,7 +69,7 @@ const App = () => {
           onChange={(e) => setTask(e.target.value)}
           className="taskfield"
         />
-        <input type="submit" value="ADD" />
+        <input type="submit" value={editingid == null ? "ADD" : "Update"} />
       </form>
 
       {/* task list */}
@@ -47,7 +82,7 @@ const App = () => {
               <p>{i.text}</p>
             </div>
             <div className="btns">
-              <button>✏️</button>
+              <button onClick={() => handleUpdate(i.id)}>✏️</button>
               <button onClick={() => handleDeleteClick(i.id)}>❌</button>
             </div>
           </div>
