@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./App.css";
 
 const App = () => {
   const [task, setTask] = useState("");
@@ -13,19 +14,25 @@ const App = () => {
     ]);
     setTask("");
   }
-  console.log(task);
+
+  function handleDeleteClick(id) {
+    const remainingTasks = tasks.filter((i) => i.id != id);
+    setTasks(remainingTasks);
+  }
+
   return (
     <section>
       <h1>Task Manager 🧰</h1>
 
       {/* add task */}
 
-      <form onSubmit={handleClick}>
+      <form onSubmit={handleClick} className="task">
         <input
           type="text"
           placeholder="Type your tasks here..."
           value={task}
           onChange={(e) => setTask(e.target.value)}
+          className="taskfield"
         />
         <input type="submit" value="ADD" />
       </form>
@@ -34,7 +41,16 @@ const App = () => {
 
       <div>
         {tasks.map((i, index) => (
-          <p key={i.id}>{i.text}</p>
+          <div key={i.id} className="tasklist">
+            <div className="singletask">
+              <input type="checkbox" />
+              <p>{i.text}</p>
+            </div>
+            <div className="btns">
+              <button>✏️</button>
+              <button onClick={() => handleDeleteClick(i.id)}>❌</button>
+            </div>
+          </div>
         ))}
       </div>
     </section>
