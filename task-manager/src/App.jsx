@@ -9,6 +9,9 @@ const App = () => {
   });
   const [editingid, setEditingid] = useState(null);
 
+  const completedCount = tasks.filter((task) => task.completed).length;
+  const remainingCount = tasks.length - completedCount;
+
   function handleClick(e) {
     e.preventDefault();
 
@@ -67,20 +70,12 @@ const App = () => {
           completed: !task.completed,
         };
       }
-      console.log(task);
+
       return task;
     });
 
     setTasks(completedTask);
   }
-
-  // useEffect(() => {
-  //   const savedTasks = localStorage.getItem("tasks");
-
-  //   if (savedTasks) {
-  //     setTasks(JSON.parse(savedTasks));
-  //   }
-  // }, []);
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -91,6 +86,11 @@ const App = () => {
       <h1>Task Manager 🧰</h1>
 
       {/* add task */}
+
+      <div>
+        <p>Completed: {completedCount}</p>
+        <p>Remaining: {remainingCount}</p>
+      </div>
 
       <form onSubmit={handleClick} className="task">
         <input
@@ -114,13 +114,17 @@ const App = () => {
                 checked={i.completed}
                 onChange={() => handleComplete(i.id)}
               />
-              <p>{i.text}</p>
+              <p className={i.completed ? "completed" : ""}>{i.text}</p>
             </div>
             <div className="btns">
               <button type="button" onClick={() => handleDeleteClick(i.id)}>
                 ❌
               </button>
-              <button type="button" onClick={() => handleUpdate(i.id)}>
+              <button
+                type="button"
+                onClick={() => handleUpdate(i.id)}
+                disabled={i.completed}
+              >
                 ✏️
               </button>
             </div>

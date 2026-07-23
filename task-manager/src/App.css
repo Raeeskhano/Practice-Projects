@@ -227,3 +227,8 @@
 input:focus {
   outline: none;
 }
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
