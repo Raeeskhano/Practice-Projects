@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 
 const App = () => {
   const [task, setTask] = useState("");
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem("tasks");
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
   const [editingid, setEditingid] = useState(null);
 
   function handleClick(e) {
@@ -50,10 +53,38 @@ const App = () => {
 
   function handleUpdate(id) {
     const selectedTask = tasks.find((task) => task.id === id);
+    if (!selectedTask) return;
 
     setTask(selectedTask.text);
     setEditingid(selectedTask.id);
   }
+
+  function handleComplete(id) {
+    const completedTask = tasks.map((task) => {
+      if (task.id === id) {
+        return {
+          ...task,
+          completed: !task.completed,
+        };
+      }
+      console.log(task);
+      return task;
+    });
+
+    setTasks(completedTask);
+  }
+
+  // useEffect(() => {
+  //   const savedTasks = localStorage.getItem("tasks");
+
+  //   if (savedTasks) {
+  //     setTasks(JSON.parse(savedTasks));
+  //   }
+  // }, []);
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   return (
     <section>
@@ -78,12 +109,20 @@ const App = () => {
         {tasks.map((i, index) => (
           <div key={i.id} className="tasklist">
             <div className="singletask">
-              <input type="checkbox" />
+              <input
+                type="checkbox"
+                checked={i.completed}
+                onChange={() => handleComplete(i.id)}
+              />
               <p>{i.text}</p>
             </div>
             <div className="btns">
-              <button onClick={() => handleUpdate(i.id)}>✏️</button>
-              <button onClick={() => handleDeleteClick(i.id)}>❌</button>
+              <button type="button" onClick={() => handleDeleteClick(i.id)}>
+                ❌
+              </button>
+              <button type="button" onClick={() => handleUpdate(i.id)}>
+                ✏️
+              </button>
             </div>
           </div>
         ))}
