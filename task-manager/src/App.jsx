@@ -9,6 +9,7 @@ const App = () => {
   });
   const [editingid, setEditingid] = useState(null);
 
+  const complete = tasks.length;
   const completedCount = tasks.filter((task) => task.completed).length;
   const remainingCount = tasks.length - completedCount;
 
@@ -84,14 +85,12 @@ const App = () => {
   return (
     <section>
       <h1>Task Manager 🧰</h1>
-
       {/* add task */}
-
-      <div>
+      <div className="counter">
+        <p>total: {complete}</p>
         <p>Completed: {completedCount}</p>
         <p>Remaining: {remainingCount}</p>
       </div>
-
       <form onSubmit={handleClick} className="task">
         <input
           type="text"

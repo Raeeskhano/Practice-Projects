@@ -211,9 +211,10 @@
   align-items: center;
   width: 60vw;
   border: 1px solid;
-  padding: 2px 4px;
+  height: 40px;
   margin: auto;
-  margin-top: 6px;
+  margin-top: 40px;
+  margin-bottom: 40px;
   border-radius: 4px;
   padding: 4px;
 }
@@ -231,4 +232,12 @@ input:focus {
 .completed {
   text-decoration: line-through;
   opacity: 0.6;
+}
+
+.counter {
+  display: flex;
+  justify-content: space-between;
+  width: 60vw;
+  margin: auto;
+  margin-top: 40px;
 }
