@@ -12,7 +12,7 @@ const App = () => {
         Create your Notes so, you can quickly access what you need latter on.
       </p>
       <CreateNote />
-      <section>
+      <section className="text-center">
         <h1 className="text-xl tracking-tighter p-4 text-amber-500 font-bold">
           Your Notes
         </h1>
